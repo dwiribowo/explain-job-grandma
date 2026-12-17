@@ -44,8 +44,9 @@ def pick() -> str:
 def main() -> None:
     import os
 
-    line = pick()
-    assert 1 <= len(line) <= 200, len(line)
+    line = pick().strip()
+    assert line and 1 <= len(line) <= 200, len(line)
+    assert "\n" not in line, "one line means one line"
     out_dir = "/output" if os.path.isdir("/output") else "output"
     os.makedirs(out_dir, exist_ok=True)
     with open(os.path.join(out_dir, "entry.txt"), "w", encoding="utf-8") as fh:
