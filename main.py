@@ -27,6 +27,8 @@ def pick() -> str:
     # surprise final word, while using most of the 200-char allowance.
     scored = []
     for line in CANDIDATES:
+        if not 1 <= len(line) <= 200:
+            continue  # the gate rejects anything outside 1-200 chars
         score = 0
         if "marriage counseling" in line:
             score += 3
@@ -34,8 +36,9 @@ def pick() -> str:
             score += 2
         if 150 <= len(line) <= 200:
             score += 1
-        scored.append((score, line))
-    return max(scored)[1]
+        # Tie-break toward the fuller line: more substance, same joke.
+        scored.append((score, len(line), line))
+    return max(scored)[2]
 
 
 def main() -> None:
